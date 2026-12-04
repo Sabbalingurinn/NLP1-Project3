@@ -1,0 +1,18 @@
+model: Qwen/Qwen2.5-1.5B-Instruct
+revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+data_dir: data
+output: results/baseline
+seed: 42
+max_length: 512
+train_size: 2000
+validation_size: null
+epochs: 2
+rank: 8
+alpha: 16
+dropout: 0.05
+lr: 0.0001
+batch_size: 1
+accumulation: 8
+device: auto
+precision: auto
+target_modules: [q_proj, v_proj]

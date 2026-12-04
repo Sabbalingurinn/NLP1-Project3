@@ -1,0 +1,4 @@
+base: ../baseline.yaml
+rank: 4
+alpha: 8
+output: results/rank4-seed42

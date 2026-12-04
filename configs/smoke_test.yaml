@@ -1,0 +1,7 @@
+base: baseline.yaml
+output: results/smoke
+max_length: 128
+train_size: 8
+validation_size: 4
+epochs: 1
+accumulation: 2

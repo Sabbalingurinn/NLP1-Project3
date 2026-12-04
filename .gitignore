@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+data/*
+results/*
+checkpoints/*
+!data/.gitkeep
+.env
+.env.*
+*.safetensors
+*.parquet
+*.ipynb
