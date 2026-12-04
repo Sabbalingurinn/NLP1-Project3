@@ -9,3 +9,6 @@ checkpoints/*
 *.safetensors
 *.parquet
 *.ipynb
+.DS_Store
+/GoEmtion/
+/robustness/*/

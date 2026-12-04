@@ -117,3 +117,10 @@ sbatch scripts/snellius/train.sbatch configs/smoke_test.yaml
 Use CPU for fixtures, MPS float32 for the local first pass when available,
 and CUDA BF16 where supported. Full Snellius performance and quota are not
 verified. `PLAN.md` is the proposed experiment order.
+
+## Robustness and domain shift
+
+See [the reproducibility notes](robustness/README.md) for the IMDb typo and
+paraphrase pilot and the GoEmotions domain-shift pilot. [Aggregate run
+metrics](reports/metrics.json) are included. Download inputs and rerun the
+scripts locally to generate review viewers, predictions and trained adapters.
