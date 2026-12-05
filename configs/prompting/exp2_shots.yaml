@@ -1,0 +1,15 @@
+# Q: does the NUMBER of demonstrations matter? 3 random balanced demo sets per k (logprob).
+variants:
+- {name: k0, shots: 0}
+- {name: k1-seed0, shots: 1, demo_seed: 0, order_seed: 0}
+- {name: k1-seed1, shots: 1, demo_seed: 1, order_seed: 1}
+- {name: k1-seed2, shots: 1, demo_seed: 2, order_seed: 2}
+- {name: k2-seed0, shots: 2, demo_seed: 0, order_seed: 0}
+- {name: k2-seed1, shots: 2, demo_seed: 1, order_seed: 1}
+- {name: k2-seed2, shots: 2, demo_seed: 2, order_seed: 2}
+- {name: k4-seed0, shots: 4, demo_seed: 0, order_seed: 0}
+- {name: k4-seed1, shots: 4, demo_seed: 1, order_seed: 1}
+- {name: k4-seed2, shots: 4, demo_seed: 2, order_seed: 2}
+- {name: k8-seed0, shots: 8, demo_seed: 0, order_seed: 0}
+- {name: k8-seed1, shots: 8, demo_seed: 1, order_seed: 1}
+- {name: k8-seed2, shots: 8, demo_seed: 2, order_seed: 2}

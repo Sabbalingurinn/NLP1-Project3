@@ -1,0 +1,9 @@
+# Q: does the ORDER matter? Same 4 demonstrations, only their order changes (logprob).
+variants:
+- {name: order-random0, shots: 4, demo_seed: 0, demo_order: random, order_seed: 0}
+- {name: order-random1, shots: 4, demo_seed: 0, demo_order: random, order_seed: 1}
+- {name: order-random2, shots: 4, demo_seed: 0, demo_order: random, order_seed: 2}
+- {name: order-random3, shots: 4, demo_seed: 0, demo_order: random, order_seed: 3}
+- {name: order-random4, shots: 4, demo_seed: 0, demo_order: random, order_seed: 4}
+- {name: order-pos_last, shots: 4, demo_seed: 0, demo_order: pos_last}
+- {name: order-neg_last, shots: 4, demo_seed: 0, demo_order: neg_last}

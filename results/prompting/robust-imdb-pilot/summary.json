@@ -1,0 +1,499 @@
+{
+  "conditions": {
+    "original": {
+      "accuracy": 0.95,
+      "macro_f1": 0.949874686716792,
+      "invalid": 0,
+      "per_class": {
+        "Negative": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "Positive": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1": 0.9523809523809523,
+          "support": 10
+        }
+      },
+      "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ]
+      ],
+      "accuracy_ci95": [
+        0.85,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.8119122257053292,
+        1.0
+      ],
+      "bootstrap_resamples": 1000,
+      "ece": 0.038854638658416686,
+      "mean_confidence": 0.9878503109978073,
+      "calibrated": {
+        "accuracy": 0.95,
+        "macro_f1": 0.949874686716792,
+        "per_class": {
+          "Negative": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315,
+            "support": 10
+          },
+          "Positive": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "support": 10
+          }
+        },
+        "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+          [
+            9,
+            1,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ]
+        ],
+        "accuracy_ci95": [
+          0.85,
+          1.0
+        ],
+        "macro_f1_ci95": [
+          0.8119122257053292,
+          1.0
+        ],
+        "bootstrap_resamples": 1000,
+        "ece": 0.051251162870991115,
+        "mean_confidence": 0.9959390831687939
+      },
+      "content_free_p_positive": 0.08992637341291985,
+      "examples": 20,
+      "inference_seconds": 2.8223012090002157,
+      "seconds_per_example": 0.1411150604500108,
+      "prompt_tokens": 2267,
+      "mean_prompt_tokens": 113.35,
+      "truncated": 0,
+      "demo_ids": null,
+      "prompting_config": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "data_dir": "data",
+        "output": "results/baseline",
+        "seed": 42,
+        "max_length": 512,
+        "train_size": 2000,
+        "validation_size": null,
+        "epochs": 2,
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.05,
+        "lr": 0.0001,
+        "batch_size": 1,
+        "accumulation": 8,
+        "device": "auto",
+        "precision": "auto",
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "framing": "logprob",
+        "instruction": "baseline",
+        "mcq_order": "NP",
+        "shots": 0,
+        "demo_selection": "balanced",
+        "demo_order": "random",
+        "demo_seed": 0,
+        "order_seed": 0,
+        "demo_max_words": 120,
+        "contextual_calibration": true,
+        "review_tokens": 100000,
+        "eval_size": 500,
+        "subset_seed": 42,
+        "max_new_tokens": 8,
+        "do_sample": false,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repetition_penalty": 1.0,
+        "samples": 1,
+        "batch_tokens": 0
+      },
+      "hardware": {
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "torch": "2.8.0",
+        "python": "3.12.16",
+        "device": "mps",
+        "process_peak_rss_bytes": 4225433600,
+        "mps_current_allocated_bytes": 6174857472,
+        "mps_driver_allocated_bytes": 6409158656,
+        "chip": "Apple M5"
+      }
+    },
+    "paraphrases": {
+      "accuracy": 0.9,
+      "macro_f1": 0.9,
+      "invalid": 0,
+      "per_class": {
+        "Negative": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        },
+        "Positive": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        }
+      },
+      "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          1,
+          9,
+          0
+        ]
+      ],
+      "accuracy_ci95": [
+        0.75,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.7442455242966752,
+        1.0
+      ],
+      "bootstrap_resamples": 1000,
+      "ece": 0.08995557866584257,
+      "mean_confidence": 0.9899555786658425,
+      "calibrated": {
+        "accuracy": 0.9,
+        "macro_f1": 0.9,
+        "per_class": {
+          "Negative": {
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1": 0.9,
+            "support": 10
+          },
+          "Positive": {
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1": 0.9,
+            "support": 10
+          }
+        },
+        "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+          [
+            9,
+            1,
+            0
+          ],
+          [
+            1,
+            9,
+            0
+          ]
+        ],
+        "accuracy_ci95": [
+          0.75,
+          1.0
+        ],
+        "macro_f1_ci95": [
+          0.7442455242966752,
+          1.0
+        ],
+        "bootstrap_resamples": 1000,
+        "ece": 0.11342320940930803,
+        "mean_confidence": 0.983854536269941
+      },
+      "content_free_p_positive": 0.08992637341291985,
+      "examples": 20,
+      "inference_seconds": 2.905253208999966,
+      "seconds_per_example": 0.1452626604499983,
+      "prompt_tokens": 2046,
+      "mean_prompt_tokens": 102.3,
+      "truncated": 0,
+      "demo_ids": null,
+      "prompting_config": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "data_dir": "data",
+        "output": "results/baseline",
+        "seed": 42,
+        "max_length": 512,
+        "train_size": 2000,
+        "validation_size": null,
+        "epochs": 2,
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.05,
+        "lr": 0.0001,
+        "batch_size": 1,
+        "accumulation": 8,
+        "device": "auto",
+        "precision": "auto",
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "framing": "logprob",
+        "instruction": "baseline",
+        "mcq_order": "NP",
+        "shots": 0,
+        "demo_selection": "balanced",
+        "demo_order": "random",
+        "demo_seed": 0,
+        "order_seed": 0,
+        "demo_max_words": 120,
+        "contextual_calibration": true,
+        "review_tokens": 100000,
+        "eval_size": 500,
+        "subset_seed": 42,
+        "max_new_tokens": 8,
+        "do_sample": false,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repetition_penalty": 1.0,
+        "samples": 1,
+        "batch_tokens": 0
+      },
+      "hardware": {
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "torch": "2.8.0",
+        "python": "3.12.16",
+        "device": "mps",
+        "process_peak_rss_bytes": 4225433600,
+        "mps_current_allocated_bytes": 6174857472,
+        "mps_driver_allocated_bytes": 6409519104,
+        "chip": "Apple M5"
+      }
+    },
+    "typos": {
+      "accuracy": 0.9,
+      "macro_f1": 0.9,
+      "invalid": 0,
+      "per_class": {
+        "Negative": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        },
+        "Positive": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        }
+      },
+      "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          1,
+          9,
+          0
+        ]
+      ],
+      "accuracy_ci95": [
+        0.75,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.7442455242966752,
+        1.0
+      ],
+      "bootstrap_resamples": 1000,
+      "ece": 0.07676713085030165,
+      "mean_confidence": 0.9756783264299302,
+      "calibrated": {
+        "accuracy": 0.95,
+        "macro_f1": 0.949874686716792,
+        "per_class": {
+          "Negative": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315,
+            "support": 10
+          },
+          "Positive": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "support": 10
+          }
+        },
+        "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+          [
+            9,
+            1,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ]
+        ],
+        "accuracy_ci95": [
+          0.85,
+          1.0
+        ],
+        "macro_f1_ci95": [
+          0.8119122257053292,
+          1.0
+        ],
+        "bootstrap_resamples": 1000,
+        "ece": 0.05553374097178306,
+        "mean_confidence": 0.9903141457650394
+      },
+      "content_free_p_positive": 0.08992637341291985,
+      "examples": 20,
+      "inference_seconds": 2.9165538339993873,
+      "seconds_per_example": 0.14582769169996937,
+      "prompt_tokens": 2338,
+      "mean_prompt_tokens": 116.9,
+      "truncated": 0,
+      "demo_ids": null,
+      "prompting_config": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "data_dir": "data",
+        "output": "results/baseline",
+        "seed": 42,
+        "max_length": 512,
+        "train_size": 2000,
+        "validation_size": null,
+        "epochs": 2,
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.05,
+        "lr": 0.0001,
+        "batch_size": 1,
+        "accumulation": 8,
+        "device": "auto",
+        "precision": "auto",
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "framing": "logprob",
+        "instruction": "baseline",
+        "mcq_order": "NP",
+        "shots": 0,
+        "demo_selection": "balanced",
+        "demo_order": "random",
+        "demo_seed": 0,
+        "order_seed": 0,
+        "demo_max_words": 120,
+        "contextual_calibration": true,
+        "review_tokens": 100000,
+        "eval_size": 500,
+        "subset_seed": 42,
+        "max_new_tokens": 8,
+        "do_sample": false,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repetition_penalty": 1.0,
+        "samples": 1,
+        "batch_tokens": 0
+      },
+      "hardware": {
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "torch": "2.8.0",
+        "python": "3.12.16",
+        "device": "mps",
+        "process_peak_rss_bytes": 4225433600,
+        "mps_current_allocated_bytes": 6174857472,
+        "mps_driver_allocated_bytes": 6418432000,
+        "chip": "Apple M5"
+      }
+    }
+  },
+  "prompting_config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "data_dir": "data",
+    "output": "results/baseline",
+    "seed": 42,
+    "max_length": 512,
+    "train_size": 2000,
+    "validation_size": null,
+    "epochs": 2,
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "lr": 0.0001,
+    "batch_size": 1,
+    "accumulation": 8,
+    "device": "auto",
+    "precision": "auto",
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "framing": "logprob",
+    "instruction": "baseline",
+    "mcq_order": "NP",
+    "shots": 0,
+    "demo_selection": "balanced",
+    "demo_order": "random",
+    "demo_seed": 0,
+    "order_seed": 0,
+    "demo_max_words": 120,
+    "contextual_calibration": true,
+    "review_tokens": 100000,
+    "eval_size": 500,
+    "subset_seed": 42,
+    "max_new_tokens": 8,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "samples": 1,
+    "batch_tokens": 0
+  },
+  "paired": {
+    "paraphrases": {
+      "flips": 1,
+      "correct_to_wrong": 1,
+      "wrong_to_correct": 0,
+      "examples": 20,
+      "flip_rate": 0.05
+    },
+    "typos": {
+      "flips": 1,
+      "correct_to_wrong": 1,
+      "wrong_to_correct": 0,
+      "examples": 20,
+      "flip_rate": 0.05
+    }
+  }
+}

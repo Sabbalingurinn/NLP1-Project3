@@ -1,0 +1,31 @@
+# Q: do SAMPLING parameters matter? Zero-shot generation; 3 seeds per sampled setting.
+# qwen-default = the model's own generation_config (T 0.7, top-p 0.8, top-k 20, repetition penalty 1.1).
+variants:
+- {name: greedy, framing: generate}
+- {name: T0.5-seed0, framing: generate, do_sample: true, temperature: 0.5, seed: 0}
+- {name: T0.5-seed1, framing: generate, do_sample: true, temperature: 0.5, seed: 1}
+- {name: T0.5-seed2, framing: generate, do_sample: true, temperature: 0.5, seed: 2}
+- {name: T1.0-seed0, framing: generate, do_sample: true, temperature: 1.0, seed: 0}
+- {name: T1.0-seed1, framing: generate, do_sample: true, temperature: 1.0, seed: 1}
+- {name: T1.0-seed2, framing: generate, do_sample: true, temperature: 1.0, seed: 2}
+- {name: T1.5-seed0, framing: generate, do_sample: true, temperature: 1.5, seed: 0}
+- {name: T1.5-seed1, framing: generate, do_sample: true, temperature: 1.5, seed: 1}
+- {name: T1.5-seed2, framing: generate, do_sample: true, temperature: 1.5, seed: 2}
+- {name: T1.0-p0.5-seed0, framing: generate, do_sample: true, temperature: 1.0, top_p: 0.5,
+  seed: 0}
+- {name: T1.0-p0.5-seed1, framing: generate, do_sample: true, temperature: 1.0, top_p: 0.5,
+  seed: 1}
+- {name: T1.0-p0.5-seed2, framing: generate, do_sample: true, temperature: 1.0, top_p: 0.5,
+  seed: 2}
+- {name: T1.0-p0.9-seed0, framing: generate, do_sample: true, temperature: 1.0, top_p: 0.9,
+  seed: 0}
+- {name: T1.0-p0.9-seed1, framing: generate, do_sample: true, temperature: 1.0, top_p: 0.9,
+  seed: 1}
+- {name: T1.0-p0.9-seed2, framing: generate, do_sample: true, temperature: 1.0, top_p: 0.9,
+  seed: 2}
+- {name: qwen-default-seed0, framing: generate, do_sample: true, temperature: 0.7,
+  top_p: 0.8, top_k: 20, repetition_penalty: 1.1, seed: 0}
+- {name: qwen-default-seed1, framing: generate, do_sample: true, temperature: 0.7,
+  top_p: 0.8, top_k: 20, repetition_penalty: 1.1, seed: 1}
+- {name: qwen-default-seed2, framing: generate, do_sample: true, temperature: 0.7,
+  top_p: 0.8, top_k: 20, repetition_penalty: 1.1, seed: 2}
