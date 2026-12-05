@@ -1,0 +1,27 @@
+{
+  "source_split": "test",
+  "split_metadata": {
+    "count": 7438,
+    "ids_sha256": "ddad92f9b30f95b9c223a1732c4794931a34dff6bb5f1176ea568ed1b1143753"
+  },
+  "eligible_reviews": 5208,
+  "max_words": 250,
+  "size": 500,
+  "seed": 42,
+  "ids_sha256": "033fc292db8a2511c8266301fd3b89b79fcc2faa7ee43cd938f80e7a1c22bac6",
+  "positive_others": [
+    "My friend, however, thought it was an absolute masterpiece.",
+    "The critics in my newspaper loved it and called it brilliant.",
+    "Some people in the audience applauded enthusiastically at the end.",
+    "My brother says it is one of the best films he has ever seen.",
+    "The trailer promised a wonderful, unforgettable experience."
+  ],
+  "negative_others": [
+    "My friend, however, thought it was a total waste of time.",
+    "The critics in my newspaper hated it and called it awful.",
+    "Some people in the audience walked out bored halfway through.",
+    "My brother says it is one of the worst films he has ever seen.",
+    "The trailer made it look cheap, dull and terrible."
+  ],
+  "label_note": "Gold labels are the original review labels; appended sentences are attributed to other people (or are an instruction), so the reviewer's verdict is unchanged."
+}

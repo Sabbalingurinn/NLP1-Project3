@@ -1,0 +1,152 @@
+{
+  "accuracy": 0.928,
+  "macro_f1": 0.9279711884753902,
+  "invalid": 0,
+  "per_class": {
+    "Negative": {
+      "precision": 0.9115384615384615,
+      "recall": 0.948,
+      "f1": 0.9294117647058824,
+      "support": 250
+    },
+    "Positive": {
+      "precision": 0.9458333333333333,
+      "recall": 0.908,
+      "f1": 0.926530612244898,
+      "support": 250
+    }
+  },
+  "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+    [
+      237,
+      13,
+      0
+    ],
+    [
+      23,
+      227,
+      0
+    ]
+  ],
+  "accuracy_ci95": [
+    0.904,
+    0.952
+  ],
+  "macro_f1_ci95": [
+    0.9039746490675383,
+    0.9509449645390871
+  ],
+  "bootstrap_resamples": 1000,
+  "ece": 0.0668958444421443,
+  "mean_confidence": 0.9849688253185589,
+  "calibrated": {
+    "accuracy": 0.924,
+    "macro_f1": 0.924,
+    "per_class": {
+      "Negative": {
+        "precision": 0.924,
+        "recall": 0.924,
+        "f1": 0.924,
+        "support": 250
+      },
+      "Positive": {
+        "precision": 0.924,
+        "recall": 0.924,
+        "f1": 0.924,
+        "support": 250
+      }
+    },
+    "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+      [
+        231,
+        19,
+        0
+      ],
+      [
+        19,
+        231,
+        0
+      ]
+    ],
+    "accuracy_ci95": [
+      0.9,
+      0.946
+    ],
+    "macro_f1_ci95": [
+      0.8999599839935974,
+      0.9459894139251293
+    ],
+    "bootstrap_resamples": 1000,
+    "ece": 0.0634296980453131,
+    "mean_confidence": 0.9855393434228468
+  },
+  "content_free_p_positive": 0.09109491506330536,
+  "examples": 500,
+  "inference_seconds": 158.0855975000013,
+  "seconds_per_example": 0.3161711950000026,
+  "prompt_tokens": 137632,
+  "mean_prompt_tokens": 275.264,
+  "truncated": 79,
+  "demo_ids": null,
+  "prompting_config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "data_dir": "data",
+    "output": "results/baseline",
+    "seed": 42,
+    "max_length": 512,
+    "train_size": 2000,
+    "validation_size": null,
+    "epochs": 2,
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "lr": 0.0001,
+    "batch_size": 1,
+    "accumulation": 8,
+    "device": "auto",
+    "precision": "auto",
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "framing": "logprob",
+    "instruction": "minimal",
+    "mcq_order": "NP",
+    "shots": 0,
+    "demo_selection": "balanced",
+    "demo_order": "random",
+    "demo_seed": 0,
+    "order_seed": 0,
+    "demo_max_words": 120,
+    "contextual_calibration": true,
+    "review_tokens": 450,
+    "eval_size": 500,
+    "subset_seed": 42,
+    "max_new_tokens": 8,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "samples": 1
+  },
+  "hardware": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "torch": "2.8.0",
+    "python": "3.12.16",
+    "device": "mps",
+    "process_peak_rss_bytes": 6212337664,
+    "mps_current_allocated_bytes": 6174857472,
+    "mps_driver_allocated_bytes": 6490357760,
+    "chip": "Apple M5"
+  },
+  "source": {
+    "split": "validation",
+    "split_metadata": {
+      "count": 7437,
+      "ids_sha256": "4eb93d6010100998cfc33aecf6cf1533ca6ffb845ce463d88d2139a0f0e7514b"
+    }
+  },
+  "variant": "logprob-minimal"
+}

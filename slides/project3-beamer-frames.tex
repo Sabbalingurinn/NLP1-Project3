@@ -1,0 +1,247 @@
+\documentclass{beamer}
+\usepackage{tikz}
+\usetheme{Copenhagen}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usecolortheme{default}
+\usepackage[document]{ragged2e}
+
+\begin{document}
+\small
+\justifying
+
+% 1 of 5
+\begin{frame}[t]{Settings}
+{\scriptsize Both tracks: Qwen2.5-1.5B-Instruct (pinned revision); IMDb project split, seed 42: 34,707 train, 7,437 validation, 7,438 test; macro-F1.\par}
+\smallskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{Prompting}\par\smallskip
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\hline
+Setting & Value \\
+\hline
+Training & none (frozen) \\
+Framing & compare label log-probs \\
+Demonstrations & 0 (tested 0--8) \\
+Instruction & same as LoRA prompt \\
+Input cap & none \\
+Decoding & no generation \\
+\hline
+\end{tabular*}\par}
+\smallskip
+Ablations: 57 runs on 500 validation reviews, 3 seeds where random. Final setting fixed by rule before the test run.
+\end{column}
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{LoRA fine-tuning}\par\smallskip
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\hline
+Setting & Value \\
+\hline
+Adapters & query, value \\
+Rank / alpha & 8 / 16 \\
+Trainable params & 1.09M (0.07\%) \\
+Training reviews & 2,000, 2 epochs \\
+Learning rate & $2\times10^{-4}$, batch 8 \\
+Input cap & 512 tokens \\
+\hline
+\end{tabular*}\par}
+\smallskip
+Loss on the answer tokens only; the label is generated and parsed strictly.
+\end{column}
+\end{columns}
+\end{frame}
+
+% 2 of 5
+\begin{frame}[t]{Hyperparameters}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{Prompting}\par\smallskip
+{\scriptsize Validation macro-F1, 500 reviews; mean $\pm$ sd over 3 seeds.\par
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\hline
+Setting & Macro-F1 \\
+\hline
+Zero-shot, log-probs & 93.80 \\
+Generate the label & 93.80 \\
+Multiple choice (A/B) & 92.19 \\
+2 demos & 91.64 $\pm$ 1.72 \\
+8 demos & 94.00 $\pm$ 0.20 \\
+4 demos, 7 orders & 92.99--94.20 \\
+Worst instruction & 90.15 \\
+Temperature 1.5 & 92.03 $\pm$ 0.75 \\
+Input cap 128 tokens & 86.74 \\
+No input cap & \textbf{95.40} \\
+\hline
+\end{tabular*}\par
+Values are percentages; 450-token cap unless stated.\par}
+\end{column}
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{LoRA fine-tuning}\par\smallskip
+{\scriptsize Full validation macro-F1, seed 42.\par
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+Run & Train rev. & Macro-F1 \\
+\hline
+lr $1\times10^{-4}$ & 2,000 & 94.92\% \\
+lr $2\times10^{-4}$ & 2,000 & \textbf{95.00\%} \\
+lr $1\times10^{-4}$ & 500 & 93.96\% \\
+\hline
+\end{tabular*}\par}
+\smallskip
+Rank 4: configured, not yet run.
+\end{column}
+\end{columns}
+\end{frame}
+
+% 3 of 5
+\begin{frame}[t]{Results and Resources}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{Prompting}\par\smallskip
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+Split & Macro-F1 & 95\% CI \\
+\hline
+Validation & 94.22\% & 93.68--94.74 \\
+Test & \textbf{94.42\%} & 93.90--94.93 \\
+\hline
+\end{tabular*}\par
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\hline
+Cost & Value \\
+\hline
+Training & none \\
+Inference, laptop & 0.32--0.40 s/review \\
+Inference, RTX 4090 & 3.5 min / 7,437 \\
+\hline
+\end{tabular*}\par}
+\end{column}
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{LoRA fine-tuning}\par\smallskip
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+Split & Macro-F1 & Accuracy \\
+\hline
+Validation & \textbf{95.00\%} & 95.00\% \\
+Test & pending & pending \\
+\hline
+\end{tabular*}\par
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\hline
+Cost (M5 Pro laptop) & Value \\
+\hline
+Training, 2,000 reviews & 25.8 min \\
+Inference & 0.19 s/review \\
+\hline
+\end{tabular*}\par}
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize Earlier projects, macro-F1 val / test: P1 BPE-bigram MLP 90.12 / --; P2 fastText LSTM 90.45 / --; P2 GloVe MeanPool 88.85 / 89.11. Input caps differ between tracks (none vs.\ 512 tokens).\par}
+\end{frame}
+
+% 4 of 5
+\begin{frame}[t]{Robustness}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{Prompting}\par\smallskip
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+Test set & n & Accuracy \\
+\hline
+IMDb pilot, original & 20 & 95\% \\
+\quad typos & 20 & 90\% \\
+\quad paraphrases & 20 & 90\% \\
+GoEmotions (Reddit) & 200 & 74\% \\
+Stress test, original & 500 & 95.0\% \\
+\quad + others' opposite view & 500 & 93.0\% \\
+\quad + injected instruction & 500 & \textbf{66.0\%} \\
+\hline
+\end{tabular*}\par}
+\end{column}
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{LoRA fine-tuning}\par\smallskip
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+Test set & n & Accuracy \\
+\hline
+IMDb pilot, original & 20 & 95\% \\
+\quad typos & 20 & 95\% \\
+\quad paraphrases & 20 & 90\% \\
+GoEmotions (Reddit) & 200 & 73\% \\
+Stress test, original & 500 & pending \\
+\quad + others' opposite view & 500 & pending \\
+\quad + injected instruction & 500 & pending \\
+\hline
+\end{tabular*}\par}
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize Stress test: one sentence appended to test reviews; the reviewer's verdict and label are unchanged. Paraphrases kept sentiment in 19/20 (manual check); about a quarter of GoEmotions labels look doubtful.\par}
+\end{frame}
+
+% 5 of 5
+\begin{frame}[t]{Mitigations Without New Training Data}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{Abstain when unsure}\par\smallskip
+{\scriptsize Confidence threshold set on validation (target 98\%).\par
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+Data & Answered & Accuracy \\
+\hline
+IMDb test, all & 100\% & 94.4\% \\
+IMDb test & 84\% & 98.2\% \\
+GoEmotions & 58\% & 86.2\% \\
+Injection & 40\% & 86.5\% \\
+\hline
+\end{tabular*}\par}
+\smallskip
+Caught 143 of 170 injection errors.
+\end{column}
+\begin{column}{0.48\textwidth}
+\raggedright\footnotesize
+\textbf{Contextual calibration}\par\smallskip
+{\scriptsize Divide by the prompt's prior on empty input (P(Positive) = 0.09).\par
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+Data & Raw & Calibrated \\
+\hline
+IMDb test & 94.42\% & 94.51\% \\
+GoEmotions & 72.68\% & 78.93\% \\
+Injection & 63.99\% & 72.94\% \\
+\hline
+\end{tabular*}\par
+Macro-F1.\par}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

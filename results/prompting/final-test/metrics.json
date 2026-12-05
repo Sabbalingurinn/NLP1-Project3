@@ -1,0 +1,151 @@
+{
+  "accuracy": 0.9442054315676257,
+  "macro_f1": 0.9442054224910474,
+  "invalid": 0,
+  "per_class": {
+    "Negative": {
+      "precision": 0.9410187667560321,
+      "recall": 0.9473684210526315,
+      "f1": 0.9441829186281103,
+      "support": 3705
+    },
+    "Positive": {
+      "precision": 0.9474110032362459,
+      "recall": 0.9410661666220198,
+      "f1": 0.9442279263539847,
+      "support": 3733
+    }
+  },
+  "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+    [
+      3510,
+      195,
+      0
+    ],
+    [
+      220,
+      3513,
+      0
+    ]
+  ],
+  "accuracy_ci95": [
+    0.9389620865824146,
+    0.9493143318096262
+  ],
+  "macro_f1_ci95": [
+    0.9389619348793901,
+    0.9493074477388589
+  ],
+  "bootstrap_resamples": 1000,
+  "ece": 0.0448257688860832,
+  "mean_confidence": 0.9890312004537087,
+  "calibrated": {
+    "accuracy": 0.9451465447700995,
+    "macro_f1": 0.9451317833493886,
+    "per_class": {
+      "Negative": {
+        "precision": 0.9565217391304348,
+        "recall": 0.9322537112010796,
+        "f1": 0.9442318206670312,
+        "support": 3705
+      },
+      "Positive": {
+        "precision": 0.9344133786255553,
+        "recall": 0.9579426734529869,
+        "f1": 0.946031746031746,
+        "support": 3733
+      }
+    },
+    "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+      [
+        3454,
+        251,
+        0
+      ],
+      [
+        157,
+        3576,
+        0
+      ]
+    ],
+    "accuracy_ci95": [
+      0.9397653939230977,
+      0.9501243613874697
+    ],
+    "macro_f1_ci95": [
+      0.9397294296506272,
+      0.9501233450302159
+    ],
+    "bootstrap_resamples": 1000,
+    "ece": 0.04376383577618363,
+    "mean_confidence": 0.9883896230475517
+  },
+  "content_free_p_positive": 0.08991777535261393,
+  "examples": 7438,
+  "inference_seconds": 216.74448082398158,
+  "seconds_per_example": 0.029140156066682115,
+  "prompt_tokens": 2487263,
+  "mean_prompt_tokens": 334.3994353320785,
+  "truncated": 0,
+  "demo_ids": null,
+  "prompting_config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "data_dir": "data",
+    "output": "results/baseline",
+    "seed": 42,
+    "max_length": 512,
+    "train_size": 2000,
+    "validation_size": null,
+    "epochs": 2,
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "lr": 0.0001,
+    "batch_size": 1,
+    "accumulation": 8,
+    "device": "cuda",
+    "precision": "float32",
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "framing": "logprob",
+    "instruction": "baseline",
+    "mcq_order": "NP",
+    "shots": 0,
+    "demo_selection": "balanced",
+    "demo_order": "random",
+    "demo_seed": 0,
+    "order_seed": 0,
+    "demo_max_words": 120,
+    "contextual_calibration": true,
+    "review_tokens": 100000,
+    "eval_size": 500,
+    "subset_seed": 42,
+    "max_new_tokens": 8,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "samples": 1,
+    "batch_tokens": 16384
+  },
+  "hardware": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "torch": "2.8.0+cu129",
+    "python": "3.12.3",
+    "device": "cuda",
+    "process_peak_rss_bytes": 10547777536,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "cuda_peak_allocated_bytes": 8372841472
+  },
+  "source": {
+    "split": "test",
+    "split_metadata": {
+      "count": 7438,
+      "ids_sha256": "ddad92f9b30f95b9c223a1732c4794931a34dff6bb5f1176ea568ed1b1143753"
+    }
+  }
+}

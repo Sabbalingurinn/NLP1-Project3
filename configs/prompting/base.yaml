@@ -1,0 +1,30 @@
+# Zero-/few-shot prompting of the frozen base model. Inherits model, revision,
+# data_dir, device and precision from the fine-tuning baseline so both use the same model.
+base: ../baseline.yaml
+
+framing: logprob          # logprob | generate | mcq
+instruction: baseline     # baseline (= fine-tuning prompt) | minimal | detailed | role   (not used by mcq)
+mcq_order: NP             # NP: A=Negative, B=Positive;  PN: swapped (position-bias check)
+
+shots: 0                  # number of demonstrations
+demo_selection: balanced  # random | balanced | similar
+demo_order: random        # random | pos_last | neg_last | alternate
+demo_seed: 0              # which examples
+order_seed: 0             # their order
+demo_max_words: 120       # demos drawn only from short TRAIN reviews, keeps prompts affordable
+contextual_calibration: true   # logprob: also report predictions corrected by the content-free prior (Zhao et al., 2021)
+
+review_tokens: 450        # reviews are cut to their first 450 tokens (like the 512-token fine-tuning cap)
+eval_size: 500            # balanced, fixed validation subset for ablations; null = full split
+subset_seed: 42
+
+# generation (generate / mcq only); greedy by default
+max_new_tokens: 8
+do_sample: false
+temperature: 1.0
+top_p: 1.0
+top_k: 0
+repetition_penalty: 1.0   # Qwen's own default is 1.1; kept neutral unless tested on purpose
+samples: 1                # >1 with do_sample: majority vote (self-consistency)
+seed: 42
+batch_tokens: 0            # 0 = one review at a time; e.g. 8192 = batches of similar-length reviews (faster)

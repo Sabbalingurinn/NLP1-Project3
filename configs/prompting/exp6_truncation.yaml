@@ -1,0 +1,7 @@
+# Q: does cutting long reviews hurt? Zero-shot logprob; only the review length cap changes.
+# 450 matches the fine-tuning cap (512 tokens incl. template). 100000 = no truncation.
+variants:
+- {name: trunc-128, review_tokens: 128}
+- {name: trunc-256, review_tokens: 256}
+- {name: trunc-450, review_tokens: 450}
+- {name: trunc-full, review_tokens: 100000}

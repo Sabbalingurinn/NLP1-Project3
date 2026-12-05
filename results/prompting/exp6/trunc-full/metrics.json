@@ -1,0 +1,152 @@
+{
+  "accuracy": 0.954,
+  "macro_f1": 0.953999815999264,
+  "invalid": 0,
+  "per_class": {
+    "Negative": {
+      "precision": 0.9558232931726908,
+      "recall": 0.952,
+      "f1": 0.9539078156312625,
+      "support": 250
+    },
+    "Positive": {
+      "precision": 0.952191235059761,
+      "recall": 0.956,
+      "f1": 0.9540918163672655,
+      "support": 250
+    }
+  },
+  "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+    [
+      238,
+      12,
+      0
+    ],
+    [
+      11,
+      239,
+      0
+    ]
+  ],
+  "accuracy_ci95": [
+    0.934,
+    0.972
+  ],
+  "macro_f1_ci95": [
+    0.9339924482019153,
+    0.9719459228836258
+  ],
+  "bootstrap_resamples": 1000,
+  "ece": 0.0450570121270401,
+  "mean_confidence": 0.9854979309647748,
+  "calibrated": {
+    "accuracy": 0.946,
+    "macro_f1": 0.9459634713066032,
+    "per_class": {
+      "Negative": {
+        "precision": 0.9704641350210971,
+        "recall": 0.92,
+        "f1": 0.944558521560575,
+        "support": 250
+      },
+      "Positive": {
+        "precision": 0.9239543726235742,
+        "recall": 0.972,
+        "f1": 0.9473684210526315,
+        "support": 250
+      }
+    },
+    "confusion_true_negative_positive_by_pred_negative_positive_invalid": [
+      [
+        230,
+        20,
+        0
+      ],
+      [
+        7,
+        243,
+        0
+      ]
+    ],
+    "accuracy_ci95": [
+      0.924,
+      0.966
+    ],
+    "macro_f1_ci95": [
+      0.9239947707719167,
+      0.9655588297467098
+    ],
+    "bootstrap_resamples": 1000,
+    "ece": 0.04799763536275663,
+    "mean_confidence": 0.9873436232490456
+  },
+  "content_free_p_positive": 0.08992637341291985,
+  "examples": 500,
+  "inference_seconds": 201.43705341700115,
+  "seconds_per_example": 0.4028741068340023,
+  "prompt_tokens": 159796,
+  "mean_prompt_tokens": 319.592,
+  "truncated": 0,
+  "demo_ids": null,
+  "prompting_config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "data_dir": "data",
+    "output": "results/baseline",
+    "seed": 42,
+    "max_length": 512,
+    "train_size": 2000,
+    "validation_size": null,
+    "epochs": 2,
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "lr": 0.0001,
+    "batch_size": 1,
+    "accumulation": 8,
+    "device": "auto",
+    "precision": "auto",
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "framing": "logprob",
+    "instruction": "baseline",
+    "mcq_order": "NP",
+    "shots": 0,
+    "demo_selection": "balanced",
+    "demo_order": "random",
+    "demo_seed": 0,
+    "order_seed": 0,
+    "demo_max_words": 120,
+    "contextual_calibration": true,
+    "review_tokens": 100000,
+    "eval_size": 500,
+    "subset_seed": 42,
+    "max_new_tokens": 8,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "samples": 1
+  },
+  "hardware": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "torch": "2.8.0",
+    "python": "3.12.16",
+    "device": "mps",
+    "process_peak_rss_bytes": 7953367040,
+    "mps_current_allocated_bytes": 6174857472,
+    "mps_driver_allocated_bytes": 7595016192,
+    "chip": "Apple M5"
+  },
+  "source": {
+    "split": "validation",
+    "split_metadata": {
+      "count": 7437,
+      "ids_sha256": "4eb93d6010100998cfc33aecf6cf1533ca6ffb845ce463d88d2139a0f0e7514b"
+    }
+  },
+  "variant": "trunc-full"
+}

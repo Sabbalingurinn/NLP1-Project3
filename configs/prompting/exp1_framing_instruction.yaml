@@ -1,0 +1,12 @@
+# Q: how to frame classification, and does the instruction matter?  (zero-shot)
+variants:
+  - {name: logprob-baseline, framing: logprob, instruction: baseline}
+  - {name: logprob-minimal,  framing: logprob, instruction: minimal}
+  - {name: logprob-detailed, framing: logprob, instruction: detailed}
+  - {name: logprob-role,     framing: logprob, instruction: role}
+  - {name: generate-baseline, framing: generate, instruction: baseline}
+  - {name: generate-minimal,  framing: generate, instruction: minimal}
+  - {name: generate-detailed, framing: generate, instruction: detailed}
+  - {name: generate-role,     framing: generate, instruction: role}
+  - {name: mcq-NP, framing: mcq, mcq_order: NP}
+  - {name: mcq-PN, framing: mcq, mcq_order: PN}

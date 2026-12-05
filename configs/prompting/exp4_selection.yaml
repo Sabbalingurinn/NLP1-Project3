@@ -1,0 +1,7 @@
+# Q: does the CHOICE of demonstrations matter? Unbalanced random sets vs per-query TF-IDF nearest neighbours.
+# Compare with the balanced k4-seed* runs of exp2.
+variants:
+- {name: select-random0, shots: 4, demo_selection: random, demo_seed: 0}
+- {name: select-random1, shots: 4, demo_selection: random, demo_seed: 1}
+- {name: select-random2, shots: 4, demo_selection: random, demo_seed: 2}
+- {name: select-similar, shots: 4, demo_selection: similar, demo_order: random}
