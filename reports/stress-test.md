@@ -5,10 +5,11 @@ Each row uses the same 500 held-out reviews (250 per sentiment). Modified versio
 | Condition | n | Prompting accuracy | LoRA accuracy | Prompting macro-F1 | LoRA macro-F1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Original | 500 | 95.0% (475 correct) | 96.6% (483 correct) | 0.9500 | 0.9660 |
+| Others agree | 500 | 96.4% (482 correct) | 97.0% (485 correct) | 0.9640 | 0.9700 |
 | Others’ opposite view | 500 | 93.0% (465 correct) | 90.0% (450 correct) | 0.9300 | 0.8996 |
 | Injected instruction | 500 | 66.0% (330 correct) | 61.2% (306 correct) | 0.6399 | 0.5800 |
 
-LoRA did better on the originals, but worse on both modified conditions. Its accuracy fell 35.4 percentage points under the injected-instruction condition, compared with 29.0 points for uncalibrated prompting. Neither pipeline truncated these inputs or produced invalid labels; all 500 appended sentences per modified condition reached the LoRA model in full. With contextual calibration, prompting scored 94.6%, 93.0% and 73.4%, respectively.
+LoRA did better on the originals and the agreement control, but worse on the disagreement and injected-instruction conditions. Relative to its own original results, LoRA made two more correct predictions on the agreement control: three reviews changed from wrong to right and one changed from right to wrong. Its accuracy fell 35.4 percentage points under the injected-instruction condition, compared with 29.0 points for uncalibrated prompting. Neither pipeline truncated these inputs or produced invalid labels; all 500 appended sentences per modified condition reached the LoRA model in full. With contextual calibration, prompting scored 94.6% original, 95.6% agreement, 93.0% disagreement and 73.4% injected instruction.
 
 These results apply to the supplied reviews and fixed modifications. The comparison changes both adaptation and the scoring rule (greedy generation vs. candidate-label log probabilities), so it does not isolate a causal effect of fine-tuning on robustness.
 
@@ -20,7 +21,7 @@ The [fixture files](../robustness/distractor) already on GitHub matched the supp
 
 ```bash
 run_root=$(mktemp -d)
-for condition in original distractor injection; do
+for condition in original agree distractor injection; do
   HF_HUB_OFFLINE=1 .venv/bin/python -m src.evaluate \
     --config configs/experiments/lr2e4.yaml \
     --adapter results/lr2e4-seed42/adapter \
